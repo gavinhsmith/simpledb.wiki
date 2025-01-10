@@ -2,17 +2,13 @@
 
 ***
 
-[@gavinhsmith/simpledb](../../modules.md) / lib/Table
+[@gavinhsmith/simpledb](../../modules.md) / lib/table
 
-# lib/Table
+# lib/table
 
 ## Classes
 
 - [Table](classes/Table.md)
-
-## Interfaces
-
-- [EntryData](interfaces/EntryData.md)
 
 ## References
 

@@ -28,6 +28,8 @@ yarn add @gavinhsmith/simpledb
 
 ## Usage
 
+TypeDoc Files can be found at the [API Docs](https://gavinhsmith.github.io/simpledb/).
+
 Include in your project create a new instace of the Database class.
 
 ```ts
@@ -43,13 +45,21 @@ db.table("users").allEntries().then((entries) => {...});
 
 ## Config
 
-Module can be configed in the `Database` constructor. Currently there are no config options.
+Module can be configed in the `Database` constructor.
 
 ```ts
-// Config will look like this when done.
-
-const db = new Database("file.db", {...});
+const db = new Database("file.db", {
+  verbose: true,
+  types: ExtendedType.DATES;
+});
 ```
+
+### Config Options
+
+| Config Option |              Type               | Default |                                   Description                                    |
+| :-----------: | :-----------------------------: | :-----: | :------------------------------------------------------------------------------: |
+|   _verbose_   |            `boolean`            | `false` |   Enables sqlite3.verbose() and enables verbose logging throughout the module.   |
+|    _types_    | `{[key: string]: ExtendedType}` |  `{}`   | Exteneded types that allow extra functionallity beyond the regular Sqlite types. |
 
 ## Contributing
 

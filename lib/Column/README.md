@@ -2,17 +2,13 @@
 
 ***
 
-[@gavinhsmith/simpledb](../../modules.md) / lib/Column
+[@gavinhsmith/simpledb](../../modules.md) / lib/column
 
-# lib/Column
+# lib/column
 
 ## Classes
 
 - [Column](classes/Column.md)
-
-## Type Aliases
-
-- [ColumnSearcherFunction](type-aliases/ColumnSearcherFunction.md)
 
 ## References
 

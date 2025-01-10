@@ -2,33 +2,33 @@
 
 ***
 
-[@gavinhsmith/simpledb](../../../modules.md) / [lib/Table](../README.md) / Table
+[@gavinhsmith/simpledb](../../../modules.md) / [lib/table](../README.md) / Table
 
-# Class: Table\<T\>
+# Class: Table\<TableType\>
 
-Defined in: [lib/Table.ts:12](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L12)
+Defined in: lib/table.ts:19
 
 A Table within a Database.
 
 ## Type Parameters
 
-• **T** *extends* [`EntryData`](../interfaces/EntryData.md)
+• **TableType** *extends* [`TableEntry`](../../types/type-aliases/TableEntry.md)
 
 ## Constructors
 
 ### new Table()
 
-> **new Table**\<`T`\>(`sql`, `name`): [`Table`](Table.md)\<`T`\>
+> **new Table**\<`TableType`\>(`wrapper`, `name`, `types`): [`Table`](Table.md)\<`TableType`\>
 
-Defined in: [lib/Table.ts:23](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L23)
+Defined in: lib/table.ts:34
 
 Constructs a Table.
 
 #### Parameters
 
-##### sql
+##### wrapper
 
-`Database`
+[`default`](../../wrapper/classes/default.md)
 
 The SQLite3 reference from the Database.
 
@@ -38,17 +38,43 @@ The SQLite3 reference from the Database.
 
 The name of the table.
 
+##### types
+
+[`ExtendedTypeList`](../../extended/type-aliases/ExtendedTypeList.md) = `{}`
+
+Any extended types that need to be processed.
+
 #### Returns
 
-[`Table`](Table.md)\<`T`\>
+[`Table`](Table.md)\<`TableType`\>
+
+## Properties
+
+### name
+
+> `readonly` **name**: `string`
+
+Defined in: lib/table.ts:23
+
+The name of the table.
+
+***
+
+### types
+
+> `readonly` **types**: [`ExtendedTypeList`](../../extended/type-aliases/ExtendedTypeList.md)
+
+Defined in: lib/table.ts:25
+
+A list of extended types that need to be processed.
 
 ## Methods
 
 ### add()
 
-> **add**(`entry`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`\>
+> **add**(`entry`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`ProcessedTableEntry`](../../types/type-aliases/ProcessedTableEntry.md)\<`TableType`\>\>
 
-Defined in: [lib/Table.ts:191](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L191)
+Defined in: lib/table.ts:245
 
 Adds a new entry to the table.
 
@@ -56,13 +82,13 @@ Adds a new entry to the table.
 
 ##### entry
 
-`T`
+`TableType`
 
 The entry data to add.
 
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`ProcessedTableEntry`](../../types/type-aliases/ProcessedTableEntry.md)\<`TableType`\>\>
 
 A promise that resolves into the added data, or rejects if an error occurs.
 
@@ -70,31 +96,29 @@ A promise that resolves into the added data, or rejects if an error occurs.
 
 ### all()
 
-> **all**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>
+> **all**\<`FetchedColumns`\>(`columns`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`RestrictedTableEntry`](../../types/type-aliases/RestrictedTableEntry.md)\<`TableType`, `FetchedColumns`\>[]\>
 
-Defined in: [lib/Table.ts:70](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L70)
-
-Gets the names of all the columns of the table.
-
-#### Returns
-
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>
-
-All columns within the table.
-
-***
-
-### allEntries()
-
-> **allEntries**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`[]\>
-
-Defined in: [lib/Table.ts:153](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L153)
+Defined in: lib/table.ts:174
 
 Gets all entries in the table.
 
+#### Type Parameters
+
+• **FetchedColumns** *extends* [`TableEntryKeys`](../../types/type-aliases/TableEntryKeys.md)\<`TableType`\>
+
+The list of column keys avaliable.
+
+#### Parameters
+
+##### columns
+
+A list of columns to get. Defaults to all columns if empty.
+
+`null` | `FetchedColumns`[]
+
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`[]\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`RestrictedTableEntry`](../../types/type-aliases/RestrictedTableEntry.md)\<`TableType`, `FetchedColumns`\>[]\>
 
 A promise that resolves into all table entries, or rejects if an error occurs.
 
@@ -102,15 +126,15 @@ A promise that resolves into all table entries, or rejects if an error occurs.
 
 ### column()
 
-> **column**\<`K`\>(`column`): [`Column`](../../Column/classes/Column.md)\<`K`, `T`\>
+> **column**\<`ColumnType`\>(`column`): [`Column`](../../column/classes/Column.md)\<`ColumnType`, `TableType`\>
 
-Defined in: [lib/Table.ts:62](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L62)
+Defined in: lib/table.ts:78
 
 Gets a Column instance from the table.
 
 #### Type Parameters
 
-• **K**
+• **ColumnType**
 
 The type of data that is in the column.
 
@@ -124,23 +148,39 @@ The name of the column.
 
 #### Returns
 
-[`Column`](../../Column/classes/Column.md)\<`K`, `T`\>
+[`Column`](../../column/classes/Column.md)\<`ColumnType`, `TableType`\>
 
 An instance that can do operations.
 
 ***
 
+### columns()
+
+> **columns**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Column`](../../column/classes/Column.md)\<keyof `TableType`, `TableType`\>[]\>
+
+Defined in: lib/table.ts:86
+
+Gets a reference to all columns of the table.
+
+#### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Column`](../../column/classes/Column.md)\<keyof `TableType`, `TableType`\>[]\>
+
+All columns within the table.
+
+***
+
 ### create()
 
-> **create**\<`K`\>(`column`, `type`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Column`](../../Column/classes/Column.md)\<`K`, `T`\>\>
+> **create**\<`ColumnType`\>(`column`, `type`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Column`](../../column/classes/Column.md)\<`ColumnType`, `TableType`\>\>
 
-Defined in: [lib/Table.ts:98](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L98)
+Defined in: lib/table.ts:114
 
 Creates a new column on the table.
 
 #### Type Parameters
 
-• **K**
+• **ColumnType**
 
 The type of data that is in the column.
 
@@ -154,13 +194,13 @@ The name of the column.
 
 ##### type
 
-[`DataType`](../../DatabaseTypes/type-aliases/DataType.md)
+[`DataType`](../../convert/type-aliases/DataType.md)
 
 The DataType of the column.
 
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Column`](../../Column/classes/Column.md)\<`K`, `T`\>\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Column`](../../column/classes/Column.md)\<`ColumnType`, `TableType`\>\>
 
 A promise that resolves into a Column instance, or rejects if an error occurs.
 
@@ -170,7 +210,7 @@ A promise that resolves into a Column instance, or rejects if an error occurs.
 
 > **delete**(`column`, `value`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-Defined in: [lib/Table.ts:231](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L231)
+Defined in: lib/table.ts:277
 
 Deletes all entries from the table where a key equals a value.
 
@@ -200,7 +240,7 @@ A promise that resolves when successful, or rejects if an error occurs.
 
 > **drop**(`column`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-Defined in: [lib/Table.ts:124](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L124)
+Defined in: lib/table.ts:145
 
 Drops a column from the table.
 
@@ -224,7 +264,7 @@ A promise that resolves when the column is dropped, or rejects if an error occur
 
 > **exists**(`column`?): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
-Defined in: [lib/Table.ts:35](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L35)
+Defined in: lib/table.ts:51
 
 Checks if the table/a column exists.
 
@@ -246,41 +286,37 @@ A promise that resolves to a boolean, or rejects if an error occurs.
 
 ### get()
 
-> **get**(`searcher`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`[]\>
+> **get**\<`FetchedColumns`\>(`columns`, `filter`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`RestrictedTableEntry`](../../types/type-aliases/RestrictedTableEntry.md)\<`TableType`, `FetchedColumns`\>[]\>
 
-Defined in: [lib/Table.ts:170](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L170)
+Defined in: lib/table.ts:216
 
-Gets entries from the table that are "approved" by the searcher.
+Gets entries from the table.
+
+#### Type Parameters
+
+• **FetchedColumns** *extends* [`TableEntryKeys`](../../types/type-aliases/TableEntryKeys.md)\<`TableType`\>
+
+The list of column keys avaliable.
 
 #### Parameters
 
-##### searcher
+##### columns
 
-[`ColumnSearcherFunction`](../../Column/type-aliases/ColumnSearcherFunction.md)\<`T`\>
+A list of columns to get. Defaults to all columns if empty.
 
-A method that verifies that an entry should be included in the result.
+`null` | `FetchedColumns`[]
+
+##### filter
+
+[`FilterFunction`](../../types/type-aliases/FilterFunction.md)\<[`RestrictedTableEntry`](../../types/type-aliases/RestrictedTableEntry.md)\<`TableType`, `FetchedColumns`\>\> = `"ALL"`
+
+The predefined filter tag or filter function to use. Defaults to `"ALL"`.
 
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`[]\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`RestrictedTableEntry`](../../types/type-aliases/RestrictedTableEntry.md)\<`TableType`, `FetchedColumns`\>[]\>
 
 A promise that resolves into the requested table entries, or rejects if an error occurs.
-
-***
-
-### getName()
-
-> **getName**(): `string`
-
-Defined in: [lib/Table.ts:250](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L250)
-
-Gets the Table name.
-
-#### Returns
-
-`string`
-
-The name of the table.
 
 ***
 
@@ -288,7 +324,7 @@ The name of the table.
 
 > **toString**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`\>
 
-Defined in: [lib/Table.ts:258](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Table.ts#L258)
+Defined in: lib/table.ts:294
 
 Gets a string representation of the table.
 

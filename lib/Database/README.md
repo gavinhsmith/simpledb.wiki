@@ -2,9 +2,9 @@
 
 ***
 
-[@gavinhsmith/simpledb](../../modules.md) / lib/Database
+[@gavinhsmith/simpledb](../../modules.md) / lib/database
 
-# lib/Database
+# lib/database
 
 ## Classes
 

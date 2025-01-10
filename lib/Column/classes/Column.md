@@ -2,37 +2,37 @@
 
 ***
 
-[@gavinhsmith/simpledb](../../../modules.md) / [lib/Column](../README.md) / Column
+[@gavinhsmith/simpledb](../../../modules.md) / [lib/column](../README.md) / Column
 
-# Class: Column\<T, K\>
+# Class: Column\<ColumnType, TableType\>
 
-Defined in: [lib/Column.ts:12](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Column.ts#L12)
+Defined in: lib/column.ts:9
 
 A Column within a Table.
 
 ## Type Parameters
 
-• **T**
+• **ColumnType**
 
 The type of data in this column.
 
-• **K** *extends* [`EntryData`](../../Table/interfaces/EntryData.md)
+• **TableType** *extends* [`TableEntry`](../../types/type-aliases/TableEntry.md)
 
 ## Constructors
 
 ### new Column()
 
-> **new Column**\<`T`, `K`\>(`sql`, `name`, `table`): [`Column`](Column.md)\<`T`, `K`\>
+> **new Column**\<`ColumnType`, `TableType`\>(`wrapper`, `name`, `table`): [`Column`](Column.md)\<`ColumnType`, `TableType`\>
 
-Defined in: [lib/Column.ts:26](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Column.ts#L26)
+Defined in: lib/column.ts:23
 
 Constructs a Column.
 
 #### Parameters
 
-##### sql
+##### wrapper
 
-`Database`
+[`default`](../../wrapper/classes/default.md)
 
 The SQLite3 reference from the Database.
 
@@ -44,27 +44,27 @@ The name of the column.
 
 ##### table
 
-[`Table`](../../Table/classes/Table.md)\<`K`\>
+[`Table`](../../table/classes/Table.md)\<`TableType`\>
 
 The column's parent table.
 
 #### Returns
 
-[`Column`](Column.md)\<`T`, `K`\>
+[`Column`](Column.md)\<`ColumnType`, `TableType`\>
 
 ## Methods
 
 ### all()
 
-> **all**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`[]\>
+> **all**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`ColumnType`[]\>
 
-Defined in: [lib/Column.ts:75](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Column.ts#L75)
+Defined in: lib/column.ts:73
 
 Gets all of the entries within the column.
 
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`[]\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`ColumnType`[]\>
 
 All entries.
 
@@ -74,7 +74,7 @@ All entries.
 
 > **exists**(`entry`?): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
-Defined in: [lib/Column.ts:39](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Column.ts#L39)
+Defined in: lib/column.ts:36
 
 Checks if the column/an entry exists.
 
@@ -82,7 +82,7 @@ Checks if the column/an entry exists.
 
 ##### entry?
 
-`T`
+`ColumnType`
 
 The entry to check, will check if the column exists if left blank.
 
@@ -94,37 +94,25 @@ A promise that resolves to a boolean, or rejects if an error occurs.
 
 ***
 
-### fakeFunc()
-
-> **fakeFunc**(): `void`
-
-Defined in: [lib/Column.ts:131](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Column.ts#L131)
-
-#### Returns
-
-`void`
-
-***
-
 ### get()
 
-> **get**(`searcher`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`[]\>
+> **get**(`filter`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`ColumnType`[]\>
 
-Defined in: [lib/Column.ts:99](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Column.ts#L99)
+Defined in: lib/column.ts:105
 
-Gets all the entries in the table that the searcher method returns true with.
+Gets entries from the column.
 
 #### Parameters
 
-##### searcher
+##### filter
 
-[`ColumnSearcherFunction`](../type-aliases/ColumnSearcherFunction.md)\<`T`\>
+[`FilterFunction`](../../types/type-aliases/FilterFunction.md)\<`ColumnType`\>
 
-A method which returns `true` if the value should be included in the response.
+A method returns true for any row in the column that should be included. Defaults to all.
 
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`T`[]\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`ColumnType`[]\>
 
 A promise that resolves into the entries requested.
 
@@ -134,7 +122,7 @@ A promise that resolves into the entries requested.
 
 > **toString**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`\>
 
-Defined in: [lib/Column.ts:121](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Column.ts#L121)
+Defined in: lib/column.ts:135
 
 Gets a string representation of the column.
 

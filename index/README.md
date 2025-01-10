@@ -12,17 +12,14 @@ gavinhsmith
 
 ## Type Aliases
 
-- [DataType](type-aliases/DataType.md)
-- [TableColumnSettings](type-aliases/TableColumnSettings.md)
+- [ExtendedType](type-aliases/ExtendedType.md)
 
 ## Variables
 
-- [Column](variables/Column.md)
-- [Database](variables/Database.md)
-- [Table](variables/Table.md)
+- [ExtendedType](variables/ExtendedType.md)
 
 ## References
 
 ### default
 
-Renames and re-exports [Database](variables/Database.md)
+Renames and re-exports [Database](../lib/database/classes/Database.md)

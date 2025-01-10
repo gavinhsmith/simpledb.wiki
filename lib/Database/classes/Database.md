@@ -2,11 +2,11 @@
 
 ***
 
-[@gavinhsmith/simpledb](../../../modules.md) / [lib/Database](../README.md) / Database
+[@gavinhsmith/simpledb](../../../modules.md) / [lib/database](../README.md) / Database
 
 # Class: Database
 
-Defined in: [lib/Database.ts:7](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L7)
+Defined in: lib/database.ts:8
 
 A Simple Database.
 
@@ -14,9 +14,9 @@ A Simple Database.
 
 ### new Database()
 
-> **new Database**(`file`, `useVerbose`): [`Database`](Database.md)
+> **new Database**(`file`, `config`): [`Database`](Database.md)
 
-Defined in: [lib/Database.ts:18](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L18)
+Defined in: lib/database.ts:21
 
 Constructs a Database.
 
@@ -28,11 +28,11 @@ Constructs a Database.
 
 The path to the file of the database, or "memory" for an in-memory database.
 
-##### useVerbose
+##### config
 
-`boolean` = `false`
+[`Partial`](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype)\<[`Config`](../../config/interfaces/Config.md)\> = `{}`
 
-If this database should use the verbose version of `sqlite3`, defaults to `false`.
+Config paramaters for the database.
 
 #### Returns
 
@@ -40,27 +40,11 @@ If this database should use the verbose version of `sqlite3`, defaults to `false
 
 ## Methods
 
-### all()
-
-> **all**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>
-
-Defined in: [lib/Database.ts:55](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L55)
-
-Gets the names of all the tables of the database.
-
-#### Returns
-
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`[]\>
-
-All tables within the database.
-
-***
-
 ### close()
 
 > **close**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-Defined in: [lib/Database.ts:167](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L167)
+Defined in: lib/database.ts:162
 
 Close the Database connection.
 
@@ -74,35 +58,41 @@ A promise that resolves when the connection is closed.
 
 ### create()
 
-> **create**\<`T`\>(`table`, `column_settings`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Table`](../../Table/classes/Table.md)\<`T`\>\>
+> **create**\<`T`\>(`name`, `columns`, `primary_key`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Table`](../../table/classes/Table.md)\<`T`\>\>
 
-Defined in: [lib/Database.ts:83](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L83)
+Defined in: lib/database.ts:89
 
 Creates a new table on the Database.
 
 #### Type Parameters
 
-• **T** *extends* [`EntryData`](../../Table/interfaces/EntryData.md)
+• **T** *extends* [`TableEntry`](../../types/type-aliases/TableEntry.md)
 
 The types of data within the table.
 
 #### Parameters
 
-##### table
+##### name
 
 `string`
 
 The name of the table.
 
-##### column\_settings
+##### columns
 
-[`TableColumnSettings`](../../DatabaseTypes/interfaces/TableColumnSettings.md)[]
+[`TableColumns`](../../types/type-aliases/TableColumns.md)\<`T`\>
 
 Definitions for the table columns.
 
+##### primary\_key
+
+keyof `T`
+
+The primary key for this table.
+
 #### Returns
 
-[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Table`](../../Table/classes/Table.md)\<`T`\>\>
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Table`](../../table/classes/Table.md)\<`T`\>\>
 
 A promise that resolves into a Table instance, and rejects if an error occurs.
 
@@ -112,7 +102,7 @@ A promise that resolves into a Table instance, and rejects if an error occurs.
 
 > **drop**(`table`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
-Defined in: [lib/Database.ts:138](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L138)
+Defined in: lib/database.ts:135
 
 Drops a table from the Database.
 
@@ -136,7 +126,7 @@ A promise that resolves when the table is dropped, and rejects if an error occur
 
 > **exists**(`table`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`boolean`\>
 
-Defined in: [lib/Database.ts:38](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L38)
+Defined in: lib/database.ts:38
 
 Checks if a table exists on the Database.
 
@@ -160,9 +150,9 @@ A promise that resolves to a boolean, or rejects if an error occurs.
 
 > **getSQLiteInstance**(): `Database`
 
-Defined in: [lib/Database.ts:159](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L159)
+Defined in: lib/database.ts:154
 
-Gets the SQLite3 Database instance.
+Gets the SQLite3 instance. Mostly used for testing.
 
 #### Returns
 
@@ -174,15 +164,17 @@ The instace that the Database uses.
 
 ### table()
 
-> **table**\<`T`\>(`table`): [`Table`](../../Table/classes/Table.md)\<`T`\>
+> **table**\<`T`\>(`table`): [`Table`](../../table/classes/Table.md)\<`T`\>
 
-Defined in: [lib/Database.ts:47](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L47)
+Defined in: lib/database.ts:48
 
 Gets a refrence to a Table.
 
 #### Type Parameters
 
-• **T** *extends* [`EntryData`](../../Table/interfaces/EntryData.md)
+• **T** *extends* [`TableEntry`](../../types/type-aliases/TableEntry.md)
+
+The table entry data.
 
 #### Parameters
 
@@ -194,9 +186,33 @@ The name of the table.
 
 #### Returns
 
-[`Table`](../../Table/classes/Table.md)\<`T`\>
+[`Table`](../../table/classes/Table.md)\<`T`\>
 
 A Table instance to run operations with.
+
+***
+
+### tables()
+
+> **tables**(`filter`): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Table`](../../table/classes/Table.md)\<[`TableEntry`](../../types/type-aliases/TableEntry.md)\>[]\>
+
+Defined in: lib/database.ts:57
+
+Gets references to all the tables of the database.
+
+#### Parameters
+
+##### filter
+
+[`FilterFunction`](../../types/type-aliases/FilterFunction.md)\<`string`\> = `"ALL"`
+
+A filter function that restricts the results.
+
+#### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<[`Table`](../../table/classes/Table.md)\<[`TableEntry`](../../types/type-aliases/TableEntry.md)\>[]\>
+
+All tables within the database.
 
 ***
 
@@ -204,7 +220,7 @@ A Table instance to run operations with.
 
 > **toString**(): [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`\>
 
-Defined in: [lib/Database.ts:183](https://github.com/gavinhsmith/simpledb/blob/ee156c5d091507d6b0d8f8c2eac297a8c5e0b175/src/module/lib/Database.ts#L183)
+Defined in: lib/database.ts:175
 
 Gets a string representation of the database.
 
