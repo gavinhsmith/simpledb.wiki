@@ -8,7 +8,7 @@
 
 > **TableEntryKeys**\<`T`\>: keyof `T`[] \| \[\]
 
-Defined in: [lib/types.ts:10](https://github.com/gavinhsmith/simpledb/blob/43a44e8797a257e5c11cf534f726d956c7ed3a48/src/module/lib/types.ts#L10)
+Defined in: [lib/types.ts:9](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/types.ts#L9)
 
 An array of keys of an entry.
 

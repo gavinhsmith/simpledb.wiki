@@ -6,12 +6,10 @@
 
 # lib/table
 
-## Classes
+## Type Aliases
 
-- [Table](classes/Table.md)
+- [Table](type-aliases/Table.md)
 
-## References
+## Functions
 
-### default
-
-Renames and re-exports [Table](classes/Table.md)
+- [Table](functions/Table.md)

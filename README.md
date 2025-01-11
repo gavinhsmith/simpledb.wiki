@@ -37,7 +37,7 @@ Include in your project create a new instace of the Database class.
 import Database from "@gavinhsmith/simpledb";
 
 // Load the database.
-const db = new Database("file.db");
+const db = Database("file.db");
 
 // Qeury the database.
 db.table("users").allEntries().then((entries) => {...});
@@ -48,18 +48,16 @@ db.table("users").allEntries().then((entries) => {...});
 Module can be configed in the `Database` constructor.
 
 ```ts
-const db = new Database("file.db", {
+const db = Database("file.db", {
   verbose: true,
-  types: ExtendedType.DATES;
 });
 ```
 
 ### Config Options
 
-| Config Option |              Type               | Default |                                   Description                                    |
-| :-----------: | :-----------------------------: | :-----: | :------------------------------------------------------------------------------: |
-|   _verbose_   |            `boolean`            | `false` |   Enables sqlite3.verbose() and enables verbose logging throughout the module.   |
-|    _types_    | `{[key: string]: ExtendedType}` |  `{}`   | Exteneded types that allow extra functionallity beyond the regular Sqlite types. |
+| Config Option |   Type    | Default |                                 Description                                  |
+| :-----------: | :-------: | :-----: | :--------------------------------------------------------------------------: |
+|   _verbose_   | `boolean` | `false` | Enables sqlite3.verbose() and enables verbose logging throughout the module. |
 
 ## Contributing
 

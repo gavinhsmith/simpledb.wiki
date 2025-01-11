@@ -6,12 +6,8 @@
 
 # Type Alias: Paramaters
 
-> **Paramaters**: `object`
+> **Paramaters**: \{\} \| `null`
 
-Defined in: [lib/wrapper.ts:4](https://github.com/gavinhsmith/simpledb/blob/43a44e8797a257e5c11cf534f726d956c7ed3a48/src/module/lib/wrapper.ts#L4)
+Defined in: [lib/wrapper.ts:4](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/wrapper.ts#L4)
 
-Paramaters for a query.
-
-## Index Signature
-
-\[`key`: `` `$${string}` ``\]: `unknown`
+Structure for query paramaters. In the form of `$key: any`.

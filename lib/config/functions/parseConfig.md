@@ -6,22 +6,22 @@
 
 # Function: parseConfig()
 
-> **parseConfig**(`config`): [`Config`](../interfaces/Config.md)
+> **parseConfig**(`config`?): [`Config`](../type-aliases/Config.md)
 
-Defined in: lib/config.ts:22
+Defined in: [lib/config.ts:18](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/config.ts#L18)
 
 Clean input config data to include any missing defaults.
 
 ## Parameters
 
-### config
+### config?
 
-[`Partial`](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype)\<[`Config`](../interfaces/Config.md)\> = `{}`
+[`Partial`](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype)\<[`Config`](../type-aliases/Config.md)\>
 
 The config object to impose.
 
 ## Returns
 
-[`Config`](../interfaces/Config.md)
+[`Config`](../type-aliases/Config.md)
 
 A full and complete config module.

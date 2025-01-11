@@ -8,9 +8,9 @@
 
 > **FilterFunction**\<`T`\>: `"ALL"` \| (`value`) => `boolean`
 
-Defined in: [lib/types.ts:40](https://github.com/gavinhsmith/simpledb/blob/43a44e8797a257e5c11cf534f726d956c7ed3a48/src/module/lib/types.ts#L40)
+Defined in: [lib/types.ts:39](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/types.ts#L39)
 
-Filter methods
+Filter methods.
 
 ## Type Parameters
 

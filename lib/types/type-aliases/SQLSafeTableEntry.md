@@ -8,7 +8,7 @@
 
 > **SQLSafeTableEntry**\<`T`\>: `{ [Prop in keyof T]: string }`
 
-Defined in: [lib/types.ts:23](https://github.com/gavinhsmith/simpledb/blob/43a44e8797a257e5c11cf534f726d956c7ed3a48/src/module/lib/types.ts#L23)
+Defined in: [lib/types.ts:22](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/types.ts#L22)
 
 Properly stringified table entries.
 

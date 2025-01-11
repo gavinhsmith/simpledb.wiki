@@ -6,9 +6,9 @@
 
 # lib/config
 
-## Interfaces
+## Type Aliases
 
-- [Config](interfaces/Config.md)
+- [Config](type-aliases/Config.md)
 
 ## Functions
 

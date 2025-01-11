@@ -8,7 +8,7 @@
 
 > **getSQLType**(`type`): [`SQLType`](../type-aliases/SQLType.md)
 
-Defined in: [lib/convert.ts:36](https://github.com/gavinhsmith/simpledb/blob/43a44e8797a257e5c11cf534f726d956c7ed3a48/src/module/lib/convert.ts#L36)
+Defined in: [lib/convert.ts:40](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/convert.ts#L40)
 
 Gets the SQLite type from either a simple type or another SQLite type.
 

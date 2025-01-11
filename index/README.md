@@ -6,20 +6,8 @@
 
 # index
 
-## Author
-
-gavinhsmith
-
-## Type Aliases
-
-- [ExtendedType](type-aliases/ExtendedType.md)
-
-## Variables
-
-- [ExtendedType](variables/ExtendedType.md)
-
 ## References
 
-### default
+### Database
 
-Renames and re-exports [Database](../lib/database/classes/Database.md)
+Re-exports [Database](../lib/database/functions/Database.md)

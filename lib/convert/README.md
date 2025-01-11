@@ -17,3 +17,4 @@
 - [getSQLType](functions/getSQLType.md)
 - [prepareEntry](functions/prepareEntry.md)
 - [processTableEntry](functions/processTableEntry.md)
+- [stringifyValue](functions/stringifyValue.md)

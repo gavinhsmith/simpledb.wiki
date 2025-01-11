@@ -6,10 +6,12 @@
 
 # lib/wrapper
 
-## Classes
-
-- [default](classes/default.md)
-
 ## Type Aliases
 
 - [Paramaters](type-aliases/Paramaters.md)
+- [SqliteWrapper](type-aliases/SqliteWrapper.md)
+- [SqliteWrapperBuilder](type-aliases/SqliteWrapperBuilder.md)
+
+## Functions
+
+- [makeWrapper](functions/makeWrapper.md)
