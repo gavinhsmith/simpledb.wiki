@@ -8,6 +8,6 @@
 
 > **DataType**: `"string"` \| `"int"` \| `"float"` \| `"boolean"` \| `"null"` \| [`SQLType`](SQLType.md)
 
-Defined in: [lib/convert.ts:17](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/convert.ts#L17)
+Defined in: [lib/convert.ts:17](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/convert.ts#L17)
 
 Possible data types for the Database. Includes raw types.

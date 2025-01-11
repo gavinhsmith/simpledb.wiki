@@ -8,7 +8,7 @@
 
 > **Database**(`file`, `config`): [`Database`](../type-aliases/Database.md)
 
-Defined in: [lib/database.ts:14](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/database.ts#L14)
+Defined in: [lib/database.ts:14](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/database.ts#L14)
 
 Loads a database, or creates one if it did not already exist.
 

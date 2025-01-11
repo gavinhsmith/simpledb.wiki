@@ -8,7 +8,7 @@
 
 > **parseConfig**(`config`?): [`Config`](../type-aliases/Config.md)
 
-Defined in: [lib/config.ts:18](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/config.ts#L18)
+Defined in: [lib/config.ts:18](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/config.ts#L18)
 
 Clean input config data to include any missing defaults.
 

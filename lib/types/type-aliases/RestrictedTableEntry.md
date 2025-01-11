@@ -8,7 +8,7 @@
 
 > **RestrictedTableEntry**\<`T`, `K`\>: `{ [Prop in keyof T as Prop extends (K extends [] ? never : K[number]) ? Prop : never]: ProcessedTableEntry<T>[Prop] }`
 
-Defined in: [lib/types.ts:12](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/types.ts#L12)
+Defined in: [lib/types.ts:12](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/types.ts#L12)
 
 A table entry with content restricted by K. Allows all entries through if K is null. Should always be applied with a processed table entry.
 

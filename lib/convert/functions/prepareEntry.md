@@ -8,7 +8,7 @@
 
 > **prepareEntry**\<`T`\>(`entry`): [`SQLSafeTableEntry`](../../types/type-aliases/SQLSafeTableEntry.md)\<`T`\>
 
-Defined in: [lib/convert.ts:113](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/convert.ts#L113)
+Defined in: [lib/convert.ts:113](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/convert.ts#L113)
 
 Prepares an entry for being sent in a SQL query.
 

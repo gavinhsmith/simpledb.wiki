@@ -8,7 +8,7 @@
 
 > **stringifyValue**(`value`): `string`
 
-Defined in: [lib/convert.ts:84](https://github.com/gavinhsmith/simpledb/blob/fd435249b8fdb6dcf07f96647001696e2ad6a08f/src/module/lib/convert.ts#L84)
+Defined in: [lib/convert.ts:84](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/convert.ts#L84)
 
 Helper to properly stringify a value for SQL.
 
