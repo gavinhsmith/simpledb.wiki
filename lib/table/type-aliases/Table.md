@@ -8,7 +8,7 @@
 
 > **Table**\<`TableType`\>: `object`
 
-Defined in: [lib/table.ts:17](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/table.ts#L17)
+Defined in: [lib/table.ts:19](https://github.com/gavinhsmith/simpledb/blob/48c333a0cd0bdaa106a0ba5f1db8e40a3a51a3e9/src/module/lib/table.ts#L19)
 
 ## Type Parameters
 
@@ -205,3 +205,35 @@ Gets a string representation of the table.
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`string`\>
 
 A promise that resolves into a string, or rejects if an error occurs.
+
+### update()
+
+> `readonly` **update**: (`column`, `equals`, `values`) => [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`TableType`[]\>
+
+Updates an entry in the table.
+
+#### Parameters
+
+##### column
+
+`string`
+
+The column that contains the value to check if equals.
+
+##### equals
+
+[`Primative`](../../convert/type-aliases/Primative.md)\<[`SQLType`](../../convert/type-aliases/SQLType.md)\>
+
+The value that will be equal in any entry we want to effect.
+
+##### values
+
+[`Partial`](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype)\<`TableType`\>
+
+The values to update the entries with.
+
+#### Returns
+
+[`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`TableType`[]\>
+
+A promise that resolves into the updated entries.

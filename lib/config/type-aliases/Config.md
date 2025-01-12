@@ -8,7 +8,7 @@
 
 > **Config**: `object`
 
-Defined in: [lib/config.ts:2](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/config.ts#L2)
+Defined in: [lib/config.ts:2](https://github.com/gavinhsmith/simpledb/blob/48c333a0cd0bdaa106a0ba5f1db8e40a3a51a3e9/src/module/lib/config.ts#L2)
 
 Config for the database.
 

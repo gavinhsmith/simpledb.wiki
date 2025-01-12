@@ -8,7 +8,7 @@
 
 > **Table**\<`TableType`\>(`wrapper`, `name`): [`Table`](../type-aliases/Table.md)\<`TableType`\>
 
-Defined in: [lib/table.ts:105](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/table.ts#L105)
+Defined in: [lib/table.ts:121](https://github.com/gavinhsmith/simpledb/blob/48c333a0cd0bdaa106a0ba5f1db8e40a3a51a3e9/src/module/lib/table.ts#L121)
 
 Constructs a Table.
 

@@ -8,7 +8,7 @@
 
 > **Primative**\<`T`\>: `T` *extends* `"NULL"` ? `null` : `T` *extends* `"INTEGER"` \| `"REAL"` ? `number` : `T` *extends* `"CHAR(1)"` ? `boolean` : `string`
 
-Defined in: [lib/convert.ts:26](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/convert.ts#L26)
+Defined in: [lib/convert.ts:26](https://github.com/gavinhsmith/simpledb/blob/48c333a0cd0bdaa106a0ba5f1db8e40a3a51a3e9/src/module/lib/convert.ts#L26)
 
 Primative types that coralate to their SQLType.
 

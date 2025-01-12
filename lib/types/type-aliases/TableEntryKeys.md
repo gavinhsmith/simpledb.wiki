@@ -6,9 +6,9 @@
 
 # Type Alias: TableEntryKeys\<T\>
 
-> **TableEntryKeys**\<`T`\>: keyof `T`[] \| \[\]
+> **TableEntryKeys**\<`T`\>: keyof `T`
 
-Defined in: [lib/types.ts:9](https://github.com/gavinhsmith/simpledb/blob/77ad595925468dc33104dfc27b14f36c6b26cdfa/src/module/lib/types.ts#L9)
+Defined in: [lib/types.ts:9](https://github.com/gavinhsmith/simpledb/blob/48c333a0cd0bdaa106a0ba5f1db8e40a3a51a3e9/src/module/lib/types.ts#L9)
 
 An array of keys of an entry.
 
